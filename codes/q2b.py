@@ -11,7 +11,6 @@ f = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)
 q4 = f // 16                 # quantized values (0–15)
 q4_display = q4 * 16         # rescale for visualization (0–240)
 
-# ---- Display ----
 plt.figure(figsize=(10,4))
 
 plt.subplot(1,2,1)
@@ -26,5 +25,4 @@ plt.axis("off")
 
 plt.show()
 
-# ---- Save ----
 cv2.imwrite("output/portrait_quantized_4bit.png", q4_display)
