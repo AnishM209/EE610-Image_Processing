@@ -40,9 +40,7 @@ def power_law(r, gamma):
 def to_u8(x):
     return np.clip(x, 0, 255).astype(np.uint8)
 
-# -----------------------------
-# Apply transforms + save
-# -----------------------------
+
 out_dir = "output/q4_outputs"
 os.makedirs(out_dir, exist_ok=True)
 
@@ -63,10 +61,8 @@ for name, r in imgs.items():
 
 print(f"Saved all outputs in: {out_dir}/")
 
-# -----------------------------
 # Display all results properly
 # rows = images, cols = transforms
-# -----------------------------
 transform_order = ["Original", "Negative", "Log", "Gamma_0.4", "Gamma_2.5"]
 image_order = ["Backlit", "Portrait", "DarkBG"]
 
