@@ -60,9 +60,9 @@ for w in weights:
     w_tag = int(round(w * 100))
     cv2.imwrite(os.path.join(out_dir, f"q3a_weight_{w_tag:03d}.png"), g.astype(np.uint8))
 
-# -----------------------------
+
 # Display: f, mask, corrected
-# -----------------------------
+
 plt.figure(figsize=(12, 8))
 
 plt.subplot(2, 3, 1)
@@ -92,9 +92,6 @@ for idx, w in enumerate(show_ws):
 plt.tight_layout()
 plt.show()
 
-# -----------------------------
-# Plot contrast vs weight
-# -----------------------------
 plt.figure()
 plt.plot(weights, contrast_scores, marker='o')
 plt.xlabel("Weight w")
@@ -118,9 +115,7 @@ plt.show()
 
 cv2.imwrite("output/q3a_inverse_mask.png", (M_inv * 255).astype(np.uint8))
 
-# -----------------------------
-# Suggest best weight (ignore w=0 if you want enhancement)
-# -----------------------------
+# Suggest best weight 
 best_idx = None
 best_score = -1e9
 
