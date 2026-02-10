@@ -3,9 +3,6 @@ import cv2
 import matplotlib.pyplot as plt
 import os
 
-# -----------------------------
-# Paths (set your 3 grayscale images)
-# -----------------------------
 img_paths = {
     "Backlit": "input/grayscale_img1.jpg",
     "Portrait": "input/grayscale_img2.jpg",
