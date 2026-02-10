@@ -3,9 +3,6 @@ import cv2
 import matplotlib.pyplot as plt
 import os
 
-# -----------------------------
-# Load grayscale dark background image
-# -----------------------------
 img_path = "input/grayscale_img3.jpg"
 f = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)
 
@@ -58,9 +55,6 @@ for i in range(M):
         else:
             g[i, j] = np.log(1 + r_mid) + (r - r_mid) / (L - r_mid)
 
-# -----------------------------
-# (iv) Rescale safely
-# -----------------------------
 g_min, g_max = g.min(), g.max()
 if g_max > g_min:
     g = (g - g_min) * 255.0 / (g_max - g_min)
@@ -70,9 +64,7 @@ else:
 g = g.astype(np.uint8)
 
 cv2.imwrite(os.path.join(out_dir, "adaptive_enhanced.png"), g)
-# -----------------------------
-# (v) Display
-# -----------------------------
+
 plt.figure(figsize=(12, 8))
 
 plt.subplot(2, 2, 1)
